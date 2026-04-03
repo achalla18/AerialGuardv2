@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AerialGuard v2 (Zone-less Enhanced)</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>AerialGuard v2</h1>
+    <nav id="tabs">
+      <button data-page="live" class="active">Live Airspace</button>
+      <button data-page="tactical">Tactical Map</button>
+      <button data-page="incidents">Incident Timeline</button>
+      <button data-page="analytics">Flight Analytics</button>
+      <button data-page="alerts">Alert Queue</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="page-live" class="page active">
+      <div class="video-wrap"><img id="liveFeed" src="/video_feed" alt="Live feed" /></div>
+      <div id="riskBar"><div id="riskFill"></div></div>
+      <div id="statsRow"></div>
+      <div id="trackCards" class="grid"></div>
+    </section>
+
+    <section id="page-tactical" class="page">
+      <canvas id="tacticalCanvas" width="1024" height="576"></canvas>
+      <div id="tacticalLegend"></div>
+    </section>
+
+    <section id="page-incidents" class="page">
+      <div id="incidentGrid" class="grid"></div>
+      <div id="incidentDetail"></div>
+    </section>
+
+    <section id="page-analytics" class="page">
+      <div class="controls">
+        <select id="trackSelect"></select>
+        <select id="rangeSelect">
+          <option value="60">60s</option>
+          <option value="300">5m</option>
+          <option value="1800">30m</option>
+          <option value="3600">1h</option>
+        </select>
+      </div>
+      <div class="charts">
+        <canvas id="chartSpeed"></canvas><canvas id="chartRange"></canvas>
+        <canvas id="chartAccel"></canvas><canvas id="chartVolatility"></canvas>
+        <canvas id="chartConfidence"></canvas><canvas id="chartCount"></canvas>
+      </div>
+    </section>
+
+    <section id="page-alerts" class="page">
+      <select id="alertFilter">
+        <option>all</option><option>active</option><option>monitoring</option>
+        <option>escalated</option><option>resolved</option><option>archived</option>
+      </select>
+      <table id="alertTable">
+        <thead><tr><th>Severity</th><th>ID</th><th>Time</th><th>Rule</th><th>Track</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div id="alertBanner"></div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

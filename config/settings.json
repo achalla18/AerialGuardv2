@@ -1,0 +1,50 @@
+{
+  "detector": {
+    "model": "yolov8n.pt",
+    "confidence_threshold": 0.35,
+    "iou_threshold": 0.5,
+    "tracker": "bytetrack.yaml",
+    "target_classes": null
+  },
+  "video": {
+    "fps": 30
+  },
+  "analytics": {
+    "track_point_sample_frames": 5,
+    "calibration": {
+      "pixels_per_meter": 80,
+      "reference_bbox_height": 40,
+      "reference_altitude_m": 30,
+      "hover_speed_mps": 0.8,
+      "hover_confirm_s": 3.0,
+      "circle_window_s": 6.0,
+      "circle_min_rad": 1.8
+    }
+  },
+  "alerts": {
+    "hover_threshold_seconds": 5,
+    "hover_cooldown_seconds": 20,
+    "circling_cooldown_seconds": 30,
+    "incident_timeout_seconds": 4,
+    "clip_save_enabled": true,
+    "log_file": "alerts.log"
+  },
+  "display": {
+    "window_name": "AerialGuard",
+    "hud_panel_width": 290
+  },
+  "web_server": {
+    "enabled": true,
+    "host": "0.0.0.0",
+    "port": 5000
+  },
+  "facility": {
+    "open_hour": 6,
+    "close_hour": 22
+  },
+  "enhancements": {
+    "adaptive_alert_severity": true,
+    "auto_archive_resolved_hours": 24,
+    "smoothing_alpha": 0.45
+  }
+}
