@@ -1,7 +1,10 @@
 from __future__ import annotations
 
 import json
+<<<<<<< ours
 import queue
+=======
+>>>>>>> theirs
 import threading
 import time
 from collections import deque
@@ -15,7 +18,11 @@ from .database import Database
 
 
 class SharedState:
+<<<<<<< ours
     def __init__(self) -> None:
+=======
+    def __init__(self, stream_max_fps: int = 15, jpeg_quality: int = 75) -> None:
+>>>>>>> theirs
         self.lock = threading.Lock()
         self.frame_jpg: bytes | None = None
         self.objects: list[dict[str, Any]] = []
@@ -23,12 +30,28 @@ class SharedState:
         self.status: dict[str, Any] = {"fps": 0, "risk_score": 0, "object_count": 0, "uptime": 0}
         self.events: deque[dict[str, Any]] = deque(maxlen=500)
         self.start_ts = time.time()
+<<<<<<< ours
 
     def update_frame(self, frame) -> None:
         ok, jpg = cv2.imencode('.jpg', frame)
         if ok:
             with self.lock:
                 self.frame_jpg = jpg.tobytes()
+=======
+        self.stream_interval = 1 / max(1, stream_max_fps)
+        self.jpeg_quality = max(30, min(95, int(jpeg_quality)))
+        self._last_encoded = 0.0
+
+    def update_frame(self, frame) -> None:
+        now = time.time()
+        if now - self._last_encoded < self.stream_interval:
+            return
+        ok, jpg = cv2.imencode('.jpg', frame, [int(cv2.IMWRITE_JPEG_QUALITY), self.jpeg_quality])
+        if ok:
+            with self.lock:
+                self.frame_jpg = jpg.tobytes()
+                self._last_encoded = now
+>>>>>>> theirs
 
     def update_objects(self, objects: list[dict[str, Any]]) -> None:
         with self.lock:
@@ -69,7 +92,11 @@ def create_app(shared: SharedState, db: Database, clips_dir: str = "data/clips")
                     time.sleep(0.04)
                     continue
                 yield (b"--frame\r\nContent-Type: image/jpeg\r\n\r\n" + frame + b"\r\n")
+<<<<<<< ours
                 time.sleep(1 / 25)
+=======
+                time.sleep(shared.stream_interval)
+>>>>>>> theirs
 
         return Response(gen(), mimetype="multipart/x-mixed-replace; boundary=frame")
 
@@ -84,7 +111,13 @@ def create_app(shared: SharedState, db: Database, clips_dir: str = "data/clips")
                     for e in evs[last_idx:]:
                         yield f"event: {e.get('type', 'status')}\ndata: {json.dumps(e)}\n\n"
                     last_idx = len(evs)
+<<<<<<< ours
                 time.sleep(0.5)
+=======
+                else:
+                    yield "event: heartbeat\ndata: {}\n\n"
+                time.sleep(1.0)
+>>>>>>> theirs
 
         return Response(stream(), mimetype="text/event-stream")
 

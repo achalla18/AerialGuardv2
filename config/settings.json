@@ -46,5 +46,18 @@
     "adaptive_alert_severity": true,
     "auto_archive_resolved_hours": 24,
     "smoothing_alpha": 0.45
+<<<<<<< ours
   }
 }
+=======
+  },
+  "performance": {
+    "inference_every_n_frames": 2,
+    "jpeg_quality": 75,
+    "stream_max_fps": 15,
+    "db_batch_size": 50,
+    "db_flush_seconds": 1.0,
+    "ui_push_fps": 12
+  }
+}
+>>>>>>> theirs

@@ -3,13 +3,25 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+<<<<<<< ours
+  <title>AerialGuard v2</title>
+=======
   <title>AerialGuard v2 (Zone-less Enhanced)</title>
+>>>>>>> theirs
   <link rel="stylesheet" href="/static/css/style.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
 <body>
+<<<<<<< ours
   <header>
     <h1>AerialGuard v2</h1>
+=======
+  <header class="topbar">
+    <div>
+      <h1>AerialGuard v2</h1>
+      <p class="subtitle">Real-time aerial surveillance and threat intelligence</p>
+    </div>
+>>>>>>> theirs
     <nav id="tabs">
       <button data-page="live" class="active">Live Airspace</button>
       <button data-page="tactical">Tactical Map</button>
@@ -21,6 +33,7 @@
 
   <main>
     <section id="page-live" class="page active">
+<<<<<<< ours
       <div class="video-wrap"><img id="liveFeed" src="/video_feed" alt="Live feed" /></div>
       <div id="riskBar"><div id="riskFill"></div></div>
       <div id="statsRow"></div>
@@ -46,6 +59,48 @@
           <option value="1800">30m</option>
           <option value="3600">1h</option>
         </select>
+=======
+      <div class="live-layout">
+        <div>
+          <div class="video-wrap"><img id="liveFeed" src="/video_feed" alt="Live feed" /></div>
+          <div id="riskBar"><div id="riskFill"></div></div>
+          <div id="statsRow" class="kpi-row"></div>
+        </div>
+        <aside>
+          <h3>Active Tracks</h3>
+          <div id="trackCards" class="stack"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="page-tactical" class="page">
+      <div class="live-layout">
+        <canvas id="tacticalCanvas" width="1024" height="576"></canvas>
+        <aside>
+          <h3>Tactical Legend</h3>
+          <div id="tacticalLegend" class="stack"></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="page-incidents" class="page">
+      <h2>Incident Timeline</h2>
+      <div id="incidentGrid" class="grid"></div>
+      <div id="incidentDetail" class="panel"></div>
+    </section>
+
+    <section id="page-analytics" class="page">
+      <div class="controls panel">
+        <label>Track <select id="trackSelect"></select></label>
+        <label>Range
+          <select id="rangeSelect">
+            <option value="60">60s</option>
+            <option value="300">5m</option>
+            <option value="1800">30m</option>
+            <option value="3600">1h</option>
+          </select>
+        </label>
+>>>>>>> theirs
       </div>
       <div class="charts">
         <canvas id="chartSpeed"></canvas><canvas id="chartRange"></canvas>
@@ -55,10 +110,21 @@
     </section>
 
     <section id="page-alerts" class="page">
+<<<<<<< ours
       <select id="alertFilter">
         <option>all</option><option>active</option><option>monitoring</option>
         <option>escalated</option><option>resolved</option><option>archived</option>
       </select>
+=======
+      <div class="controls panel">
+        <label>Status
+          <select id="alertFilter">
+            <option>all</option><option>active</option><option>monitoring</option>
+            <option>escalated</option><option>resolved</option><option>archived</option>
+          </select>
+        </label>
+      </div>
+>>>>>>> theirs
       <table id="alertTable">
         <thead><tr><th>Severity</th><th>ID</th><th>Time</th><th>Rule</th><th>Track</th><th>Status</th><th>Action</th></tr></thead>
         <tbody></tbody>
