@@ -9,22 +9,10 @@
   "video": {
     "fps": 30
   },
-  "analytics": {
-    "track_point_sample_frames": 5,
-    "calibration": {
-      "pixels_per_meter": 80,
-      "reference_bbox_height": 40,
-      "reference_altitude_m": 30,
-      "hover_speed_mps": 0.8,
-      "hover_confirm_s": 3.0,
-      "circle_window_s": 6.0,
-      "circle_min_rad": 1.8
-    }
-  },
   "alerts": {
-    "hover_threshold_seconds": 5,
-    "hover_cooldown_seconds": 20,
-    "circling_cooldown_seconds": 30,
+    "presence_alert_seconds": 12,
+    "presence_cooldown_seconds": 20,
+    "high_risk_cooldown_seconds": 15,
     "incident_timeout_seconds": 4,
     "clip_save_enabled": true,
     "log_file": "alerts.log"
@@ -46,18 +34,14 @@
     "adaptive_alert_severity": true,
     "auto_archive_resolved_hours": 24,
     "smoothing_alpha": 0.45
-<<<<<<< ours
-  }
-}
-=======
   },
   "performance": {
     "inference_every_n_frames": 2,
-    "jpeg_quality": 75,
-    "stream_max_fps": 15,
+    "jpeg_quality": 70,
+    "stream_max_fps": 12,
     "db_batch_size": 50,
     "db_flush_seconds": 1.0,
-    "ui_push_fps": 12
+    "ui_push_fps": 10,
+    "history_size": 90
   }
 }
->>>>>>> theirs

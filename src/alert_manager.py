@@ -16,12 +16,10 @@ class AlertManager:
         alerts: list[dict[str, Any]] = []
         now = time.time()
         for tid, obj in analytics_map.items():
-            if obj.get("hovering") and obj.get("hover_duration", 0) >= self.cfg.get("hover_threshold_seconds", 5):
-                self._emit(alerts, now, tid, "hover", "medium", {"hover_duration": obj.get("hover_duration", 0)})
-            if obj.get("circling"):
-                self._emit(alerts, now, tid, "circling", "high", {"path_length": obj.get("path_length", 0)})
-            if obj.get("threat_level") in {"high", "critical"} and obj.get("approach_aggressiveness", 0) > 0.4:
-                self._emit(alerts, now, tid, "rapid_approach", "high", {"approach_aggressiveness": obj.get("approach_aggressiveness", 0)})
+            if obj.get("time_in_frame", 0) >= self.cfg.get("presence_alert_seconds", 12):
+                self._emit(alerts, now, tid, "persistent_presence", "medium", {"time_in_frame": obj.get("time_in_frame", 0)})
+            if obj.get("threat_level") in {"high", "critical"}:
+                self._emit(alerts, now, tid, "high_risk_track", "high", {"threat_score": obj.get("threat_score", 0)})
 
         if alerts:
             with self.log_path.open("a", encoding="utf-8") as f:
@@ -32,9 +30,8 @@ class AlertManager:
     def _emit(self, out: list[dict[str, Any]], now: float, tid: int, rule: str, severity: str, details: dict[str, Any]) -> None:
         key = (tid, rule)
         cd_map = {
-            "hover": self.cfg.get("hover_cooldown_seconds", 20),
-            "circling": self.cfg.get("circling_cooldown_seconds", 30),
-            "rapid_approach": self.cfg.get("circling_cooldown_seconds", 30),
+            "persistent_presence": self.cfg.get("presence_cooldown_seconds", 20),
+            "high_risk_track": self.cfg.get("high_risk_cooldown_seconds", 15),
         }
         last = self.cooldowns.get(key, 0)
         if now - last < cd_map.get(rule, 20):

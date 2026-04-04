@@ -42,9 +42,9 @@ class IncidentManager:
         self.clips_dir.mkdir(parents=True, exist_ok=True)
         self.active: dict[int, ActiveIncident] = {}
 
-    def update(self, analytics_map: dict[int, dict[str, Any]], alerts: list[dict[str, Any]], frame, ts: float) -> list[dict[str, Any]]:
+    def update(self, track_map: dict[int, dict[str, Any]], alerts: list[dict[str, Any]], frame, ts: float) -> list[dict[str, Any]]:
         events: list[dict[str, Any]] = []
-        for tid, data in analytics_map.items():
+        for tid, data in track_map.items():
             if tid not in self.active:
                 iid = self.db.create_incident({"track_id": tid, "start_time": ts})
                 inc = ActiveIncident(incident_id=iid, track_id=tid, start_time=ts, last_seen=ts)
@@ -76,7 +76,7 @@ class IncidentManager:
             if inc.writer is not None:
                 inc.writer.write(frame)
 
-        stale = [tid for tid, inc in self.active.items() if tid not in analytics_map and ts - inc.last_seen > self.timeout_s]
+        stale = [tid for tid, inc in self.active.items() if tid not in track_map and ts - inc.last_seen > self.timeout_s]
         for tid in stale:
             inc = self.active.pop(tid)
             if inc.writer is not None:
@@ -84,7 +84,7 @@ class IncidentManager:
             avg_speed = inc.speed_sum / max(1, inc.frame_count)
             summary = (
                 f"Track {inc.track_id} observed for {ts - inc.start_time:.1f}s; "
-                f"peak speed {inc.max_speed:.2f} m/s; peak threat {inc.threat_score:.0f}."
+                f"peak speed {inc.max_speed:.0f} px/s; peak threat {inc.threat_score:.0f}."
             )
             self.db.close_incident(
                 inc.incident_id,

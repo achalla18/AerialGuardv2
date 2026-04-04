@@ -1,11 +1,12 @@
-# AerialGuard v2 (Zone-less Enhanced)
+# AerialGuard v2
 
-Real-time aerial security platform with YOLOv8 tracking, behavior analytics, layered threat scoring, incident lifecycle management, SQLite persistence, and a 5-page SOC dashboard.
+Real-time aerial security platform with YOLOv8 tracking, lightweight threat scoring, incident lifecycle management, SQLite persistence, and a 4-page SOC dashboard.
 
 ## What changed vs reference
 - **Zones removed fully** from detection loop, alerts, tactical rendering, and UI logic.
-- Added **rapid-approach alerting** and cleaner fallback behavior when YOLO isn't available.
-- Kept incident clips/thumbnails and full API suite (zones route now returns disabled).
+- Removed the **flight analytics** pipeline, API routes, and dashboard page to reduce CPU, memory, and browser load.
+- Added lighter detection-driven alerts and performance throttles for inference, JPEG streaming, and UI refresh.
+- Kept incident clips/thumbnails and the main operational API surface.
 
 ## Run
 ```bash

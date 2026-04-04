@@ -8,19 +8,16 @@ class ThreatScorer:
     def __init__(self, facility_cfg: dict[str, Any] | None = None):
         self.facility_cfg = facility_cfg or {"open_hour": 6, "close_hour": 22}
 
-    def score(self, analytics: dict[str, Any], behavior: dict[str, Any], alert_count: int = 0) -> dict[str, Any]:
-        confidence = analytics.get("confidence", 0.0) * 15
-        duration = min(1.0, analytics.get("time_in_frame", 0.0) / 60.0) * 20
-        hover = behavior.get("hover_score", 0.0) * 15
-        circ_probe = max(behavior.get("circling_score", 0.0), behavior.get("probing_score", 0.0)) * 10
-        proximity = max(0.0, 15 - analytics.get("closest_approach", 9999) / 40.0)
-        irregularity = (1.0 - analytics.get("path_straightness", 1.0)) * 10
-        alert_pts = min(alert_count * 2, 10)
+    def score(self, obj: dict[str, Any], frame_center: tuple[int, int], alert_count: int = 0) -> dict[str, Any]:
+        confidence = obj.get("confidence", 0.0) * 30
+        duration = min(1.0, obj.get("time_in_frame", 0.0) / 20.0) * 20
+        speed = min(1.0, obj.get("speed", 0.0) / 250.0) * 20
+        proximity = self._proximity_score(obj.get("centroid", frame_center), frame_center)
         now_h = datetime.utcnow().hour
         after_hours = 5 if not (self.facility_cfg["open_hour"] <= now_h < self.facility_cfg["close_hour"]) else 0
-        uncertainty_penalty = -analytics.get("uncertainty_score", 0.0) * 10
+        alert_pts = min(alert_count * 4, 10)
 
-        raw = confidence + duration + hover + circ_probe + proximity + irregularity + alert_pts + after_hours + uncertainty_penalty
+        raw = confidence + duration + speed + proximity + alert_pts + after_hours
         total = max(0, min(100, int(round(raw))))
 
         if total < 25:
@@ -38,3 +35,10 @@ class ThreatScorer:
             "operator_priority": priority,
             "threat_color": color,
         }
+
+    def _proximity_score(self, centroid: tuple[int, int], frame_center: tuple[int, int]) -> float:
+        dx = centroid[0] - frame_center[0]
+        dy = centroid[1] - frame_center[1]
+        distance = (dx * dx + dy * dy) ** 0.5
+        max_distance = max(1.0, (frame_center[0] ** 2 + frame_center[1] ** 2) ** 0.5)
+        return max(0.0, (1.0 - min(1.0, distance / max_distance)) * 25.0)
